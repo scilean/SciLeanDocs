@@ -236,6 +236,19 @@ NumPy's `float64`. Other scalars are chosen with a type annotation:
 { re := 1.000000, im := 2.000000 }
 ```
 
+A bare integer literal is a `Nat`, which has no default storage, so `⊞[1, 2, 3]` needs a fixed-width
+type such as `UInt8` above:
+
+```lean +error (name := natLiteral)
+#eval ⊞[1, 2, 3]
+```
+```leanOutput natLiteral
+failed to synthesize instance of type class
+  HasDefaultFlatRepr ℕ ?m.11
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+```
+
 There is no implicit promotion: an operation on a `Float32` array and a `Float` array is a type
 error until one of them is converted.
 
@@ -483,8 +496,8 @@ range:
 50.000000
 ```
 
-Iterate over all indices of a matrix with nested loops or with a `Fin` list. Tensors have no
-iteration over elements, so `for x in a` does not elaborate.
+A loop can also run over the `Fin` indices of an array. Tensors have no iteration over elements, so
+`for x in a` does not elaborate.
 
 ```lean (name := loopSumEval)
 #eval Id.run do
