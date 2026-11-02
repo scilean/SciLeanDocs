@@ -7,7 +7,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/../reference"
 
-projects=(NumLean)
+projects=(NumLean SciLean SciLeanFMM SciLeanAMR)
 jobs=${JOBS:-8}
 build=.lake/build
 docgen=../.lake/packages/doc-gen4/.lake/build/bin/doc-gen4
