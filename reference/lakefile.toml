@@ -1,0 +1,19 @@
+name = "reference"
+reservoir = false
+version = "0.1.0"
+packagesDir = "../.lake/packages"
+# Required by every NumLean downstream (`NumLean/Interfaces/README.md` in NumLean).
+moreLeancArgs = ["-mfma", "-ffp-contract=off"]
+
+# API documentation, separate from the manual so that the manual does not depend on `doc-gen4`.
+# `lake build NumLean:docs` from here. To document another project, add its `[[require]]` and its
+# `:docs` target to `scripts/build_site.sh`.
+[[require]]
+name = "NumLean"
+git = "git@github.com:scilean/NumLean.git"
+rev = "v4.34.1"
+
+[[require]]
+scope = "leanprover"
+name = "doc-gen4"
+rev = "v4.34.1"
