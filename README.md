@@ -10,13 +10,14 @@ Dependencies are pinned in `lake-manifest.json` and `reference/lake-manifest.jso
 ```sh
 lake exe cache get
 lake build
-(cd reference && lake build NumLean:docs)
+scripts/build_reference.sh
 scripts/build_site.sh
 python3 -m http.server 8000 --directory _site
 ```
 
-The reference documentation takes the longest to build. To work on the manual only, run
-`lake build SciLeanManual` and `lake exe generate-manual`.
+The reference documentation covers only the SciLean projects, and links to the
+[Mathlib documentation](https://leanprover-community.github.io/mathlib4_docs/) for everything else. To
+work on the manual only, run `lake build SciLeanManual` and `lake exe generate-manual`.
 
 ## Write
 

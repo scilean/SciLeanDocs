@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
 # Assemble the site into `_site/`:
 #   /            site/index.html            (title page)
-#   /reference/  reference/.lake/build/doc  (doc-gen4, built by `lake build NumLean:docs` in reference/)
+#   /reference/  reference/.lake/build/doc  (doc-gen4, built by `scripts/build_reference.sh`)
 #   /manual/     `lake exe generate-manual`
 #   /blog/       `lake exe generate-blog`
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
 if [ ! -f reference/.lake/build/doc/index.html ]; then
-  echo "no reference docs: run 'lake build NumLean:docs' in reference/ first" >&2
+  echo "no reference docs: run scripts/build_reference.sh first" >&2
   exit 1
 fi
 
