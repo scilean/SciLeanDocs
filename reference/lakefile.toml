@@ -6,8 +6,8 @@ packagesDir = "../.lake/packages"
 moreLeancArgs = ["-mfma", "-ffp-contract=off"]
 
 # API documentation, separate from the manual so that the manual does not depend on `doc-gen4`.
-# `lake build NumLean:docs` from here. To document another project, add its `[[require]]` and its
-# `:docs` target to `scripts/build_site.sh`.
+# Built by `scripts/build_reference.sh`. To document another project, add its `[[require]]` and add it to
+# `projects` in that script.
 [[require]]
 name = "NumLean"
 git = "git@github.com:scilean/NumLean.git"
