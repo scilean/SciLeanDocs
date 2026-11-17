@@ -20,8 +20,10 @@ lean_lib SciLeanManual where
 lean_exe «generate-manual» where
   root := `GenerateManual
 
+@[default_target]
 lean_lib SciLeanBlog where
+  roots := #[`SciLeanBlog.Front, `SciLeanBlog.Posts]
 
 @[default_target]
 lean_exe «generate-blog» where
-  root := `BlogMain
+  root := `GenerateBlog
