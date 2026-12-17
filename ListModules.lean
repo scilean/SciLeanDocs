@@ -13,7 +13,7 @@ unsafe def main (roots : List String) : IO Unit := do
   let modules := env.header.moduleNames
   for module in modules do
     out.putStrLn s!"M\t{module}"
-  for (name, _) in env.constants.map₁.toList do
-    if let some idx := env.getModuleIdxFor? name then
+  for module in modules, data in env.header.moduleData do
+    for name in data.constNames do
       unless name.isInternal do
-        out.putStrLn s!"C\t{name}\t{modules[idx.toNat]!}"
+        out.putStrLn s!"C\t{name}\t{module}"

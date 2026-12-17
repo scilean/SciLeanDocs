@@ -1,0 +1,32 @@
+name = "SciLeanDocs"
+reservoir = false
+version = "0.1.0"
+# Required by every NumLean downstream (NumLean's `docs/README.md`).
+moreLeancArgs = ["-mfma", "-ffp-contract=off"]
+
+# Reference documentation of the SciLean projects, built by `scripts/build_reference.sh`. To document
+# another project, add its `[[require]]` here and add it to `projects` in that script.
+[[require]]
+name = "NumLean"
+git = "https://github.com/scilean/NumLean.git"
+rev = "v4.37.0-rc2"
+
+[[require]]
+name = "NumLeanAD"
+git = "https://github.com/scilean/NumLeanAD.git"
+rev = "v4.37.0-rc2"
+
+[[require]]
+name = "NumLeanOpenCL"
+git = "https://github.com/scilean/NumLeanOpenCL.git"
+rev = "v4.37.0-rc2"
+
+[[require]]
+name = "SciLean"
+git = "https://github.com/scilean/SciLean.git"
+rev = "v4.37.0-rc2"
+
+[[require]]
+scope = "leanprover"
+name = "doc-gen4"
+rev = "v4.37.0-rc2"
